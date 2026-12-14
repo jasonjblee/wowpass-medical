@@ -1,4 +1,4 @@
-# WOWPASS × Medical Travel Korea — TOP 10 clinics (prototype)
+# WOWPASS × Medical Travel Korea — TOP 20 clinics (prototype)
 
 Mobile in-app prototype: ranked clinic list, one-page clinic detail, and a 3-step booking request with a one-tap LINE / WhatsApp / WeChat hand-off.
 
