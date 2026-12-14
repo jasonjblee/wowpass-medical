@@ -345,7 +345,7 @@ const T = {
   photosAll:{en:'See all {n} photos',ja:'写真{n}枚をすべて見る',ko:'사진 {n}장 모두 보기','zh-CN':'查看全部{n}张照片','zh-TW':'查看全部{n}張照片'},
   revLangNote:{en:'Recent reviews from Medical Travel Korea',ja:'Medical Travel Korea の最新レビュー（英語）',ko:'Medical Travel Korea 최근 리뷰 (영어 원문)','zh-CN':'Medical Travel Korea 最新评价（英文）','zh-TW':'Medical Travel Korea 最新評論（英文）'},
   revMore:{en:'Read more',ja:'続きを読む',ko:'더보기','zh-CN':'阅读全文','zh-TW':'閱讀全文'},
-  revAll:{en:'All reviews on Medical Travel Korea',ja:'Medical Travel Korea で全レビューを見る',ko:'Medical Travel Korea에서 리뷰 전체 보기','zh-CN':'在 Medical Travel Korea 查看全部评价','zh-TW':'在 Medical Travel Korea 查看全部評論'},
+  revAll:{en:'See reviews on Google Maps',ja:'Googleマップでレビューを見る',ko:'구글 지도에서 리뷰 보기','zh-CN':'在 Google 地图查看评价','zh-TW':'在 Google 地圖查看評論'},
   book:{en:'Request a booking',ja:'予約をリクエスト',ko:'예약 신청하기','zh-CN':'申请预约','zh-TW':'申請預約'},
   step:{en:'Step {n} of 3',ja:'ステップ {n}/3',ko:'{n}/3단계','zh-CN':'第{n}步，共3步','zh-TW':'第{n}步，共3步'},
   s1:{en:'When would you like to visit?',ja:'ご希望の来院日時は？',ko:'언제 방문할까요?','zh-CN':'您想什么时候来？','zh-TW':'您想什麼時候來？'},
@@ -511,6 +511,7 @@ function supportLine(c){
   if(L === 'ko') return c.langs.length ? t('support') : '';
   return c.langs.includes('English') ? t('supportEn') : '';
 }
+function gmap(c){ const k = c.t.ko; return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(k.ko + ' ' + k.addr); }
 function catKey(c){ return c.t.en.category; }
 function renderList(){
   const cats = []; CLINICS.forEach(c => { if(!cats.find(x => x.k === catKey(c))) cats.push({ k:catKey(c), n:tx(c).category }); });
@@ -607,7 +608,7 @@ function renderDetail(c){
       <div class="mt-addr"><p>${esc(d.addr)}${d.addrEtc ? `<br>${esc(d.addrEtc)}` : ''}</p></div>
       <div class="mt-btns">
         <button class="mt-sbtn" data-act="copyaddr">${I.copy}${esc(t('copyAddr'))}</button>
-        <a class="mt-sbtn" href="https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}" target="_blank" rel="noopener">${I.map}${esc(t('openMap'))}</a>
+        <a class="mt-sbtn" href="${esc(gmap(c))}" target="_blank" rel="noopener">${I.map}${esc(t('openMap'))}</a>
         ${L !== 'ko' ? `<button class="mt-sbtn mt-sbtn--full" data-act="taxi">${I.car}${esc(t('taxi'))}</button>` : ''}
       </div>
     </div>
@@ -645,7 +646,7 @@ function renderDetail(c){
       <p>${esc(r.text)}</p>
       ${!S.openRev[i] && r.text.length > 140 ? `<button class="mt-rev__more" data-act="rev" data-i="${i}">${esc(t('revMore'))}</button>` : ''}
     </div>`).join('')}
-    <a class="mt-link" href="${esc(c.mtkUrl)}" target="_blank" rel="noopener">${esc(t('revAll'))}</a>
+    <a class="mt-link" href="${esc(gmap(c))}" target="_blank" rel="noopener">${esc(t('revAll'))}</a>
   </section>
   <div class="mt-pad mt-source"><p class="mt-cap" style="margin:0">${esc(t('source'))} · ${esc(t('updated',{d:fmtD(parseD(SNAPSHOT_DATE),{year:'numeric',month:'short',day:'numeric'})}))}</p></div>
   <div class="mt-spacer"></div>
